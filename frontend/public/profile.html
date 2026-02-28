@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | StackMatch</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Profile Builder</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/swipe">Swipe</a>
+      </nav>
+    </header>
+    <main>
+      <section class="card">
+        <h2>Candidate Profile</h2>
+        <form class="queue-form" data-endpoint="/api/profile">
+          <input type="number" name="userId" placeholder="Candidate user id" required />
+          <input type="text" name="headline" placeholder="Headline" required />
+          <input type="text" name="skills" placeholder="skills,comma,separated" required />
+          <input type="number" name="yearsExperience" placeholder="Years experience" required />
+          <textarea name="preferences" placeholder='{"location":"remote"}'></textarea>
+          <button type="submit">Save Candidate Profile</button>
+        </form>
+      </section>
+      <section class="card">
+        <h2>Employer Role Definition</h2>
+        <form class="queue-form" data-endpoint="/api/roles">
+          <input type="number" name="employerId" placeholder="Employer id" required />
+          <input type="text" name="title" placeholder="Role title" required />
+          <input type="text" name="requiredSkills" placeholder="required,skills" required />
+          <textarea name="criteria" placeholder='{"minYears":2}'></textarea>
+          <button type="submit">Create Role</button>
+        </form>
+      </section>
+      <section class="card"><pre>{}</pre></section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

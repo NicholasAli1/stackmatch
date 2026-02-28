@@ -1,0 +1,107 @@
+---
+- name: Start RabbitMQ on VM2
+  hosts: rabbitmq
+  become: true
+  tasks:
+    - name: Ensure rabbitmq-server is enabled and running
+      ansible.builtin.systemd:
+        name: rabbitmq-server
+        enabled: true
+        state: started
+
+- name: Start PostgreSQL on VM1
+  hosts: postgresql
+  become: true
+  tasks:
+    - name: Ensure postgresql is enabled and running
+      ansible.builtin.systemd:
+        name: postgresql
+        enabled: true
+        state: started
+
+- name: Start frontend server on VM3 via pm2
+  hosts: frontend
+  vars:
+    app_dir: /home/frontend/Capstone-Group-07/frontend
+    app_name: stackmatch-frontend
+    app_entry: /home/frontend/Capstone-Group-07/frontend/server.js
+  tasks:
+    - name: Install frontend npm dependencies
+      ansible.builtin.command: npm install
+      args:
+        chdir: "{{ app_dir }}"
+
+    - name: Ensure pm2 is installed globally
+      become: true
+      ansible.builtin.command: npm install -g pm2
+
+    - name: Start or restart frontend with pm2
+      ansible.builtin.shell: |
+        pm2 describe {{ app_name }} >/dev/null 2>&1 \
+          && pm2 restart {{ app_name }} --update-env \
+          || pm2 start {{ app_entry }} --name {{ app_name }}
+      args:
+        chdir: "{{ app_dir }}"
+
+    - name: Persist pm2 process list
+      ansible.builtin.command: pm2 save
+      args:
+        chdir: "{{ app_dir }}"
+
+- name: Start backend server on VM4 via pm2
+  hosts: backend
+  vars:
+    app_dir: /home/ubuntu/Capstone-Group-07/backend
+    app_name: stackmatch-backend
+    app_entry: /home/ubuntu/Capstone-Group-07/backend/server.js
+  tasks:
+    - name: Install backend npm dependencies
+      ansible.builtin.command: npm install
+      args:
+        chdir: "{{ app_dir }}"
+
+    - name: Ensure pm2 is installed globally
+      become: true
+      ansible.builtin.command: npm install -g pm2
+
+    - name: Start or restart backend with pm2
+      ansible.builtin.shell: |
+        pm2 describe {{ app_name }} >/dev/null 2>&1 \
+          && pm2 restart {{ app_name }} --update-env \
+          || pm2 start {{ app_entry }} --name {{ app_name }}
+      args:
+        chdir: "{{ app_dir }}"
+
+    - name: Persist pm2 process list
+      ansible.builtin.command: pm2 save
+      args:
+        chdir: "{{ app_dir }}"
+
+- name: Start integration server on VM5 via pm2
+  hosts: integration
+  vars:
+    app_dir: /home/vboxuser/Capstone-Group-07/backend
+    app_name: stackmatch-integration
+    app_entry: /home/vboxuser/Capstone-Group-07/backend/server.js
+  tasks:
+    - name: Install integration npm dependencies
+      ansible.builtin.command: npm install
+      args:
+        chdir: "{{ app_dir }}"
+
+    - name: Ensure pm2 is installed globally
+      become: true
+      ansible.builtin.command: npm install -g pm2
+
+    - name: Start or restart integration with pm2
+      ansible.builtin.shell: |
+        pm2 describe {{ app_name }} >/dev/null 2>&1 \
+          && pm2 restart {{ app_name }} --update-env \
+          || pm2 start {{ app_entry }} --name {{ app_name }}
+      args:
+        chdir: "{{ app_dir }}"
+
+    - name: Persist pm2 process list
+      ansible.builtin.command: pm2 save
+      args:
+        chdir: "{{ app_dir }}"

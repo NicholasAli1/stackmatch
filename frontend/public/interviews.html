@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interviews | StackMatch</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Interview Scheduling</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/analytics">Analytics</a>
+      </nav>
+    </header>
+    <main>
+      <section class="card">
+        <form class="queue-form" data-endpoint="/api/interviews">
+          <input type="number" name="matchId" placeholder="Match id" required />
+          <input type="datetime-local" name="scheduledAt" required />
+          <textarea name="notes" placeholder="Notes"></textarea>
+          <button type="submit">Schedule Interview</button>
+        </form>
+      </section>
+      <section class="card"><pre>{}</pre></section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

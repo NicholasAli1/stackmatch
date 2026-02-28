@@ -1,0 +1,91 @@
+:root {
+  --bg: #f4f3ee;
+  --ink: #252422;
+  --accent: #eb5e28;
+  --soft: #ccc5b9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f4f3ee 0%, #fff 100%);
+}
+
+header {
+  background: var(--ink);
+  color: #fff;
+  padding: 1rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid transparent;
+}
+
+nav a:hover {
+  border-color: var(--soft);
+}
+
+main {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--soft);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+input,
+select,
+textarea,
+button {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+button {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+pre {
+  margin: 0;
+  padding: 0.75rem;
+  background: #f7f7f7;
+  border-radius: 8px;
+  overflow-x: auto;
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics | StackMatch</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Employer Analytics</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+      </nav>
+    </header>
+    <main>
+      <section class="card">
+        <form class="queue-form" data-endpoint="/api/analytics/run">
+          <input type="number" name="employerId" placeholder="Employer id" required />
+          <button type="submit">Recompute Analytics</button>
+        </form>
+      </section>
+      <section class="card"><pre>{}</pre></section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
